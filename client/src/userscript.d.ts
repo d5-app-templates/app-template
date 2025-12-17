@@ -400,6 +400,7 @@ declare interface D5FormDecorationElement extends BaseItem {
   // 0 – label, 1 – image, 2 – icon, 3 – link, 4 – HTML, 5 - file viewer, 6 - line
   displayType: DecorDisplayType;
   displayCustomParam: string;
+  readonly parentGroup: D5FormGroup;
   text: string;
 }
 
@@ -470,6 +471,7 @@ declare interface D5FormField extends BaseControl {
   color: string; //RW - получение/запись значения поля
   fontSize: string; //RW - получение/запись значения поля
   readonly parentField: D5FormField;
+  readonly parentGroup: D5FormGroup;
   filter: Record<string, any> | null /*RW - установка/получение фильтра на выпадающий список поля редактирования
               //формат {'FieldName' : {'=' : 'value'}} это равносильно {'FieldName' : 'value'}. возможны операции
                ['=' | '<>' | '<' | '>' | '<=' | '>=' | 'contains'| 'between' | 'isanyof' | 'isnotanyof' | 'isblank' | 'isnotblank']*/;
@@ -509,7 +511,7 @@ declare interface D5FormFilterField extends BaseControl {
   operation: FilterOperations;
   defaultValue: any;
   defaultOperation: FilterOperations;
-
+  readonly parentGroup: D5FormGroup;
   /**
    * Only for Enums
    */
@@ -531,6 +533,7 @@ export interface D5FormGroup extends BaseItem {
   isDisabled: boolean;
   colorScheme: D5ColorScheme;
   stylingMode: D5StylingMode;
+  readonly parentGroup: D5FormGroup;
 }
 
 declare type ColorScheme = 'default' | 'primary' | 'success' | 'danger' | 'warning' | 'main scheme';
@@ -609,6 +612,7 @@ export interface D5FormButton extends BaseItem {
   colorScheme: D5ColorScheme;
   stylingMode: D5StylingMode;
   readonly parentField: D5FormField;
+  readonly parentGroup: D5FormGroup;
 }
 
 interface D5BaseForm {
